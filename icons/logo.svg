@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="AltDownloader Logo">
+  <defs>
+    <linearGradient id="altdl-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22c55e" />
+      <stop offset="55%" stop-color="#16a34a" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="altdl-highlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="altdl-tray" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#bbf7d0" />
+      <stop offset="50%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#bbf7d0" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded squircle background -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#altdl-bg)" />
+  <rect x="4" y="4" width="120" height="60" rx="28" fill="url(#altdl-highlight)" />
+  <rect x="6" y="6" width="116" height="116" rx="26" fill="none" stroke="#86efac" stroke-opacity="0.45" stroke-width="2" />
+
+  <!-- Subtle speed accent lines (IDM-inspired fast download) -->
+  <rect x="24" y="28" width="18" height="5" rx="2.5" fill="#bbf7d0" opacity="0.85" />
+  <rect x="20" y="39" width="12" height="5" rx="2.5" fill="#bbf7d0" opacity="0.6" />
+  <rect x="86" y="28" width="18" height="5" rx="2.5" fill="#bbf7d0" opacity="0.85" />
+  <rect x="96" y="39" width="12" height="5" rx="2.5" fill="#bbf7d0" opacity="0.6" />
+
+  <!-- Bold geometric downward arrow -->
+  <path d="M55 24 C55 21.8 56.8 20 59 20 L69 20 C71.2 20 73 21.8 73 24 L73 56 L86.5 56 C90.2 56 92.1 60.5 89.5 63.1 L67.2 85.4 C65.4 87.2 62.6 87.2 60.8 85.4 L38.5 63.1 C35.9 60.5 37.8 56 41.5 56 L55 56 Z" fill="#ffffff" />
+
+  <!-- Stylized download tray -->
+  <path d="M28 84 C28 81.2 30.2 79 33 79 L37 79 C39.8 79 42 81.2 42 84 L42 93 L86 93 L86 84 C86 81.2 88.2 79 91 79 L95 79 C97.8 79 100 81.2 100 84 L100 96 C100 102.6 94.6 108 88 108 L40 108 C33.4 108 28 102.6 28 96 Z" fill="url(#altdl-tray)" />
+</svg>

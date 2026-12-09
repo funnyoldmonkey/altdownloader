@@ -1,0 +1,110 @@
+name: Release AltDownloader
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify tag matches manifest.json version
+        shell: bash
+        run: |
+          MANIFEST_VER=$(node -e "console.log(require('./manifest.json').version)")
+          if [[ "${GITHUB_EVENT_NAME}" == "push" ]]; then
+            TAG_VER="${GITHUB_REF_NAME#v}"
+            echo "Tag version: ${TAG_VER} | manifest.json version: ${MANIFEST_VER}"
+            if [[ "${TAG_VER}" != "${MANIFEST_VER}" ]]; then
+              echo "::error::Tag version (${TAG_VER}) does not match manifest.json version (${MANIFEST_VER}). Update manifest.json before tagging!"
+              exit 1
+            fi
+            echo "RELEASE_TAG=${GITHUB_REF_NAME}" >> "$GITHUB_ENV"
+          else
+            echo "RELEASE_TAG=v${MANIFEST_VER}" >> "$GITHUB_ENV"
+          fi
+
+      - name: Run syntax, unit, and companion tests
+        shell: bash
+        run: |
+          node --check background/service-worker.js
+          node --check content/scanner.js
+          node --check content/picker.js
+          node --check shared/constants.js
+          node --check shared/semver.js
+          node --check shared/converters.js
+          node --check sidepanel/sidepanel.js
+          node --test tests/unit.test.mjs
+          python3 tests/companion.test.py -v
+
+      - name: Package clean unpacked extension ZIP
+        shell: bash
+        run: |
+          STAGE_DIR="dist/_stage"
+          ZIP_PATH="dist/AltDownloader-${RELEASE_TAG}.zip"
+          rm -rf dist
+          mkdir -p "$STAGE_DIR"
+
+          cp -r manifest.json LICENSE README.md background content icons shared sidepanel companion "$STAGE_DIR/"
+          rm -rf \
+            "$STAGE_DIR/companion/run_host.bat" \
+            "$STAGE_DIR/companion/com.jallfiel.altdownloader.json" \
+            "$STAGE_DIR/companion/__pycache__" \
+            "$STAGE_DIR/companion/bin"
+
+          (cd "$STAGE_DIR" && zip -r "../../${ZIP_PATH}" .)
+          rm -rf "$STAGE_DIR"
+
+          echo "ZIP contents:"
+          unzip -l "$ZIP_PATH"
+          unzip -l "$ZIP_PATH" | grep -qE '[[:space:]]manifest\.json$' || {
+            echo "::error::manifest.json must be at the root of the release ZIP"
+            exit 1
+          }
+          echo "ZIP_PATH=${ZIP_PATH}" >> "$GITHUB_ENV"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          NOTES_FILE=$(mktemp)
+          cat > "$NOTES_FILE" <<EOF
+          ### AltDownloader ${RELEASE_TAG}
+
+          **Install / Update (Unpacked Chrome Extension):**
+          1. Download \`AltDownloader-${RELEASE_TAG}.zip\` below.
+          2. Extract it and replace your existing \`altdownloader\` folder (first-time users: load via \`chrome://extensions\` → Developer Mode → **Load unpacked**).
+          3. Click **Reload** on AltDownloader in \`chrome://extensions\`.
+
+          _Built by Jall Fiel • MIT License_
+          EOF
+
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            gh release upload "${RELEASE_TAG}" "${ZIP_PATH}" --clobber
+          else
+            gh release create "${RELEASE_TAG}" "${ZIP_PATH}" \
+              --title "AltDownloader ${RELEASE_TAG}" \
+              --notes-file "$NOTES_FILE" \
+              --generate-notes \
+              --latest
+          fi

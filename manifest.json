@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "AltDownloader",
+  "version": "1.0.0",
+  "description": "All-in-one page downloader (IDM alternative) with visual bounding-box selection, format conversion, and yt-dlp support. Built by Jall Fiel.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArN6oL1930wryV8clpQmNNYnKNuYwd6RUjtauHANofCvDRCvkS//TcgsvymxyKl7+n711x+hEBImCRdCwW90QX/ycO8vjmI0nhIZAcTOdyB4tpcpzn3otR7Cc8Z2SSr+QIC430LMFKhM4SBLN5kUAOm0T626Qtq4S73DOapSkJh/N3wNk++XnGhkvb0NDwCOyHv+wovNj2dH1sYnZU+zwG48mE68gbkQV8xKPGTy395ElKXjhOz3jjLJc3L5dNn5TnC0B0pAma4RDTyCAFEwLL+Vvb+BAL8l/Q8wGezxkpNIT1vfcjARIcye/qTCxMGamzHqZU98mHZ8Aig74xV9WqwIDAQAB",
+  "permissions": [
+    "sidePanel",
+    "downloads",
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "webRequest",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "Open AltDownloader",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  }
+}

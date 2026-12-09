@@ -1,0 +1,20 @@
+# Dependencies & caches
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+
+# Release & test artifacts
+dist/
+*.zip
+test-results/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Generated local companion registration files (user-specific paths)
+companion/run_host.bat
+companion/com.jallfiel.altdownloader.json
+companion/bin/

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AltDownloader</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <!-- 3.5s Startup Loading / Splash Screen -->
+  <div id="splash-screen" class="splash-screen" role="status" aria-live="polite">
+    <div class="splash-center">
+      <div class="splash-halo">
+        <img src="../icons/icon128.png" alt="AltDownloader" class="splash-logo" width="76" height="76" />
+      </div>
+      <h1 class="splash-title">AltDownloader</h1>
+      <p class="splash-sub">All-in-One Page Downloader</p>
+      <div class="splash-progress-track">
+        <div id="splash-progress-fill" class="splash-progress-fill"></div>
+      </div>
+      <div id="splash-status" class="splash-status">Starting AltDownloader…</div>
+    </div>
+    <div class="splash-footer">
+      <span class="splash-author">Built by <strong>Jall Fiel</strong></span>
+      <span id="splash-version" class="splash-version">v1.0.0</span>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <img src="../icons/icon32.png" alt="AltDownloader" class="brand-logo" width="26" height="26" />
+        <div class="brand-text">
+          <h1 class="brand-title">AltDownloader</h1>
+          <span class="brand-sub">All-in-One Page Downloader</span>
+        </div>
+      </div>
+      <div id="header-actions" class="header-actions">
+        <button id="btn-rescan" class="icon-btn" title="Rescan current page" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+        <button id="btn-downloads-tab" class="pill-btn" title="View downloads" type="button">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Queue</span>
+          <span id="downloads-badge" class="badge-count hidden">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Update Banner (Shown automatically when GitHub release tag is newer) -->
+    <section id="update-banner" class="update-banner hidden" role="status">
+      <div class="update-banner-row">
+        <div class="update-banner-text">
+          <strong id="update-title">Update available!</strong>
+          <span id="update-subtitle">A new version is ready on GitHub.</span>
+        </div>
+        <div class="update-banner-actions">
+          <button id="btn-download-update" class="btn-sm-primary" type="button">Download</button>
+          <button id="btn-toggle-update-help" class="btn-sm-ghost" type="button">Guide</button>
+          <button id="btn-dismiss-update" class="btn-sm-close" title="Dismiss" type="button">×</button>
+        </div>
+      </div>
+      <div id="update-help-box" class="update-help hidden">
+        <ol>
+          <li>Click <strong>Download</strong> to save the release ZIP to your <code>Downloads/</code> folder.</li>
+          <li>Extract the ZIP and replace the files in your <code>altdownloader</code> folder.</li>
+          <li>Open <code>chrome://extensions</code> and click the <strong>Reload</strong> icon on AltDownloader.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Companion Status Strip -->
+    <div id="companion-strip" class="companion-strip">
+      <button id="btn-companion-status" class="companion-pill companion-checking" type="button">
+        <span class="status-dot"></span>
+        <span id="companion-label">Checking yt-dlp companion…</span>
+      </button>
+      <span class="downloads-dest-pill" title="Files save directly into your browser Downloads folder">
+        📁 Saves to Downloads/
+      </span>
+    </div>
+
+    <!-- Blocking Companion Required Gate (shown when companion is off/missing on startup) -->
+    <section id="companion-gate" class="companion-gate hidden" aria-live="polite">
+      <div class="gate-card">
+        <div class="gate-icon-wrap">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h2 id="gate-heading" class="gate-title">Enable yt-dlp Companion to Continue</h2>
+        <p id="gate-desc" class="gate-desc">
+          AltDownloader needs its lightweight local <code>yt-dlp</code> companion enabled before continuing so YouTube, streams, and format conversions work seamlessly.
+        </p>
+
+        <div class="gate-reassurance">
+          ✓ One-time setup — works automatically after PC &amp; browser restarts
+        </div>
+
+        <ol class="gate-steps">
+          <li>
+            <strong>Option A (1-Click):</strong> Click <strong>Download 1-Click Setup (.bat)</strong> below — Explorer opens to <code>AltDownloader-Setup.bat</code>, double-click it once.
+          </li>
+          <li>
+            <strong>Option B (From Folder):</strong> Open <code>altdownloader\companion</code> and double-click <code>setup-companion.bat</code> (macOS/Linux: <code>./companion/setup-companion.sh</code>).
+          </li>
+          <li>
+            <strong>Auto-Unlock:</strong> Once setup completes, AltDownloader detects it automatically and opens!
+          </li>
+        </ol>
+
+        <div class="gate-actions">
+          <button id="btn-gate-download-setup" class="btn-primary-full" type="button">
+            ⬇ Download 1-Click Setup (.bat)
+          </button>
+          <div class="gate-secondary-row">
+            <button id="btn-gate-recheck" class="btn-outline-green" type="button">Check Again Now</button>
+            <button id="btn-gate-copy-cmd" class="btn-outline-green" type="button">Copy Folder Command</button>
+          </div>
+        </div>
+
+        <div class="gate-polling">
+          <span class="gate-pulse-dot"></span>
+          <span id="gate-poll-status">Waiting for companion… auto-checking every few seconds</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Companion Setup Card -->
+    <section id="companion-setup-card" class="setup-card hidden">
+      <div class="setup-card-header">
+        <strong>Enable YouTube &amp; 1,000+ Sites (yt-dlp)</strong>
+        <button id="btn-close-setup" class="btn-sm-close" type="button">×</button>
+      </div>
+      <p class="setup-desc">
+        Direct media, images, text, and files work immediately. Chrome restricts extensions from running <code>yt-dlp</code> directly, so run our 1-click setup once (no admin rights needed):
+      </p>
+      <ol class="setup-steps">
+        <li>Open your <code>altdownloader\companion</code> folder.</li>
+        <li><strong>Windows:</strong> Double-click <code>setup-companion.bat</code> (auto-installs <code>yt-dlp</code> + <code>ffmpeg</code> &amp; registers Chrome).<br /><strong>macOS / Linux:</strong> Run <code>./companion/setup-companion.sh</code></li>
+        <li>Return to Chrome — AltDownloader auto-detects it!</li>
+      </ol>
+      <div class="setup-actions">
+        <button id="btn-recheck-companion" class="btn-sm-primary" type="button">Recheck Connection</button>
+        <button id="btn-copy-setup-cmd" class="btn-sm-ghost" type="button">Copy Windows Command</button>
+      </div>
+    </section>
+
+    <!-- Quick URL Paste Bar -->
+    <form id="quick-url-form" class="quick-url-bar">
+      <input
+        id="quick-url-input"
+        type="url"
+        placeholder="Paste YouTube or direct file URL…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button id="btn-quick-go" class="btn-primary-compact" type="submit">Go</button>
+    </form>
+
+    <!-- Toast / Status Notice -->
+    <div id="toast-bar" class="toast-bar hidden" role="status"></div>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      <!-- VIEW 1: Scan & Type Selection -->
+      <section id="view-home" class="view">
+        <div class="page-card">
+          <div class="page-card-info">
+            <div id="page-title" class="page-title">Scanning page…</div>
+            <div id="page-url" class="page-url">Waiting for active tab</div>
+          </div>
+          <span id="scan-status-pill" class="scan-pill">Scanning</span>
+        </div>
+
+        <div id="restricted-notice" class="notice-card hidden">
+          <strong>Page scanning unavailable here</strong>
+          <p id="restricted-message">Chrome protects internal pages like <code>chrome://</code>. Open any website or paste a URL above to download.</p>
+        </div>
+
+        <!-- YouTube / yt-dlp Spotlight Card -->
+        <section id="ytdlp-spotlight" class="spotlight-card hidden">
+          <div class="spotlight-head">
+            <span class="spotlight-badge" id="ytdlp-site-badge">YouTube Detected</span>
+            <span class="spotlight-meta" id="ytdlp-duration"></span>
+          </div>
+          <div class="spotlight-body">
+            <img id="ytdlp-thumb" class="spotlight-thumb hidden" alt="Video thumbnail" />
+            <div class="spotlight-details">
+              <div id="ytdlp-video-title" class="spotlight-title">Loading video info…</div>
+              <div id="ytdlp-uploader" class="spotlight-sub"></div>
+            </div>
+          </div>
+          <div class="spotlight-controls">
+            <div class="segmented" role="group" aria-label="Media type">
+              <button type="button" class="seg-btn active" data-ytmode="video">Video</button>
+              <button type="button" class="seg-btn" data-ytmode="audio">Audio Only</button>
+            </div>
+            <div class="select-row">
+              <label class="field-inline">
+                <span>Format</span>
+                <select id="ytdlp-format"></select>
+              </label>
+              <label class="field-inline">
+                <span id="ytdlp-quality-label">Quality</span>
+                <select id="ytdlp-quality"></select>
+              </label>
+            </div>
+            <button id="btn-ytdlp-download" class="btn-primary-full" type="button">
+              Download to Downloads/
+            </button>
+          </div>
+        </section>
+
+        <!-- Prompt & 5 Type Cards -->
+        <div class="section-heading">
+          <h2>What would you like to download?</h2>
+          <p>Select a type to browse items or pick directly on the page with a green bounding box.</p>
+        </div>
+
+        <div id="category-grid" class="category-grid"></div>
+
+        <!-- Quick Full-Page Exports -->
+        <div class="quick-exports-card">
+          <div class="quick-exports-title">Quick Full-Page Export</div>
+          <div class="quick-exports-row">
+            <button id="btn-export-screenshot" class="btn-outline-green" type="button">Screenshot</button>
+            <select id="screenshot-format" class="mini-select" aria-label="Screenshot format">
+              <option value="png">PNG</option>
+              <option value="jpg">JPG</option>
+              <option value="webp">WebP</option>
+            </select>
+            <button id="btn-export-page-md" class="btn-outline-green" type="button">Page .MD</button>
+            <button id="btn-export-page-txt" class="btn-outline-green" type="button">Page .TXT</button>
+            <button id="btn-export-page-html" class="btn-outline-green" type="button">Page .HTML</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Category Picker & Item Selection -->
+      <section id="view-category" class="view hidden">
+        <div class="cat-topbar">
+          <button id="btn-back-home" class="btn-back" type="button">← Types</button>
+          <div class="cat-heading">
+            <h2 id="cat-title">Images</h2>
+            <span id="cat-count" class="badge-soft">0 items</span>
+          </div>
+        </div>
+
+        <!-- Bounding Box Picker Hero Button -->
+        <div class="picker-bar">
+          <button id="btn-toggle-picker" class="btn-picker" type="button">
+            <span class="picker-icon">▢</span>
+            <span id="picker-btn-label">Pick on Page (Bounding Box)</span>
+          </button>
+          <p id="picker-help-text" class="picker-hint">
+            Hover &amp; click elements directly on the website to select them.
+          </p>
+        </div>
+
+        <!-- Filter + Select All -->
+        <div class="list-toolbar">
+          <input id="item-filter-input" class="filter-input" type="search" placeholder="Filter items…" />
+          <button id="btn-select-all" class="btn-text-green" type="button">Select All</button>
+          <button id="btn-deselect-all" class="btn-text-green" type="button">Clear</button>
+        </div>
+
+        <!-- Items List -->
+        <div id="items-list" class="items-list"></div>
+
+        <!-- Sticky Format & Download Bar -->
+        <div class="download-dock">
+          <div class="dock-row">
+            <label class="dock-field">
+              <span>Format</span>
+              <select id="category-format-select"></select>
+            </label>
+            <label id="category-quality-wrap" class="dock-field hidden">
+              <span id="category-quality-label">Quality</span>
+              <select id="category-quality-select"></select>
+            </label>
+          </div>
+          <div id="format-helper-note" class="format-note hidden"></div>
+          <button id="btn-download-selected" class="btn-primary-full" type="button" disabled>
+            Download (0) to Downloads/
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 3: Downloads Queue / History -->
+      <section id="view-downloads" class="view hidden">
+        <div class="cat-topbar">
+          <button id="btn-back-from-downloads" class="btn-back" type="button">← Back</button>
+          <div class="cat-heading">
+            <h2>Downloads</h2>
+            <span class="badge-soft">Downloads/</span>
+          </div>
+          <button id="btn-refresh-downloads" class="btn-text-green" type="button">Refresh</button>
+        </div>
+        <div id="downloads-list" class="downloads-list"></div>
+      </section>
+    </main>
+
+    <!-- Persistent Attribution Footer -->
+    <footer class="app-footer">
+      <span class="footer-author">Built by <strong>Jall Fiel</strong></span>
+      <div class="footer-right">
+        <span id="footer-version" class="footer-version">v1.0.0</span>
+        <button id="btn-check-updates" class="footer-link-btn" type="button">Check Updates</button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

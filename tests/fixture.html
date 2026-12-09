@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta property="og:image" content="/assets/sample-cover.png" />
+  <title>AltDownloader Test Fixture Page</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 24px; max-width: 900px; margin: auto; background: #ffffff; color: #111; }
+    .bg-banner { width: 220px; height: 90px; background-image: url('/assets/sample-bg.png'); background-size: cover; border: 1px solid #ccc; margin: 12px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+    th, td { border: 1px solid #ccc; padding: 8px; }
+  </style>
+</head>
+<body>
+  <article id="main-article">
+    <h1>Sample Article Heading</h1>
+    <p id="intro-para">
+      AltDownloader extracts text, tables, images, videos, audio, and downloadable documents from any website smoothly and reliably.
+    </p>
+    <pre><code id="code-snippet">function greet(name) {
+  return `Hello, ${name}!`;
+}</code></pre>
+  </article>
+
+  <section id="media-section">
+    <h2>Images &amp; Graphics</h2>
+    <img id="test-img" src="/assets/sample.png" alt="Sample Emerald Square" width="120" height="120" />
+    <svg id="test-svg" width="80" height="80" viewBox="0 0 80 80" aria-label="Sample Vector Circle">
+      <circle cx="40" cy="40" r="34" fill="#16a34a" />
+      <rect x="28" y="28" width="24" height="24" fill="#ffffff" />
+    </svg>
+    <canvas id="test-canvas" width="100" height="60" aria-label="Sample Canvas"></canvas>
+    <div class="bg-banner" title="CSS Background Banner"></div>
+  </section>
+
+  <section id="av-section">
+    <h2>Video &amp; Audio</h2>
+    <video id="test-video" width="320" height="180" controls src="/assets/sample.mp4"></video>
+    <audio id="test-audio" controls src="/assets/sample.wav"></audio>
+    <iframe title="Embedded YouTube" width="320" height="180" src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+  </section>
+
+  <section id="table-section">
+    <h2>Data Table</h2>
+    <table id="test-table">
+      <caption>Quarterly Summary</caption>
+      <thead>
+        <tr><th>Quarter</th><th>Revenue</th><th>Growth</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Q1</td><td>1200</td><td>+15%</td></tr>
+        <tr><td>Q2</td><td>1500</td><td>+25%</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="docs-section">
+    <h2>Documents &amp; Links</h2>
+    <a id="pdf-link" href="/assets/sample.pdf">Download Sample PDF</a>
+    <a id="zip-link" href="/assets/archive.zip">Download Sample ZIP</a>
+  </section>
+
+  <script>
+    const canvas = document.getElementById('test-canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#22c55e';
+    ctx.fillRect(0, 0, 100, 60);
+    ctx.fillStyle = '#064e3b';
+    ctx.fillRect(20, 15, 60, 30);
+  </script>
+</body>
+</html>
